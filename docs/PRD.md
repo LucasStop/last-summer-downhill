@@ -62,7 +62,7 @@ Marcos: "P" é o protótipo cinza; "V", as duas ladeiras do bairro completas, co
 - Proposta: voz, jogar com desconhecidos, criador de ladeiras, celular e console.
 
 ## Medidas de sucesso (proposta)
-- **Protótipo:** três pessoas descem sozinhas e no mesmo carrinho; pelo menos duas pedem para descer de novo, e ninguém chama a função de frear de chata. Se não, a ideia muda antes da arte.
+- **Protótipo:** o agente testa no Mac e no Nitro, sozinho e com as duas máquinas na mesma sala, e tudo funciona. Quando o Lucas joga, o sinal bom é: ele quer descer de novo e frear não é chato. Se não, a ideia muda antes da arte. O teste com três pessoas foi adiado em 2026-12-26; o teste do Lucas não trava. A diversão que ninguém testou é um risco aceito.
 - **Lançamento:** três pessoas de fora terminam as 6 ladeiras, uma em cada sistema, sem ajuda.
 
 ## Further Notes
