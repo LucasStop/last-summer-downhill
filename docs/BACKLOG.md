@@ -368,3 +368,5 @@ depende: us-19, arte
 Capa com o logo sobre arte do jogo, imagem com os quatro no mesmo carrinho, texto da página, instruções para abrir, aviso de privacidade e declaração de uso de IA.
 
 Aceite: página completa em rascunho, aprovada pelo Lucas antes de publicar.
+
+Mídia e divulgação (GIFs, banner, trailer, miniatura, devlog e conferência) seguem `docs/PUBLISH.md` da pasta `draft-take` do estúdio, fora deste repositório.
