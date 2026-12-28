@@ -51,7 +51,7 @@ Tipos possíveis: estático, unitário, componente, integração, API, contrato,
 
 ## 5. Rastreabilidade
 
-Critério completo no [PRD](PRD.md). Os arquivos de teste são planejados e ainda não existem.
+Critério completo no [PRD](PRD.md). Os arquivos de teste nascem com a história; os que ainda não existem estão planejados.
 
 | História (PRD) | Assunto | Teste(s) | Nível |
 |---|---|---|---|

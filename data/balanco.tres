@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Balanco" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/balanco.gd" id="1_balanco"]
+
+[resource]
+script = ExtResource("1_balanco")
+passo_s = 0.016666668
+gravidade = 9.81
+atrito_rodas = 0.02
+resistencia_ar = 0.004
+empurrao_ate_ms = 3.0
+empurrao_aceleracao = 1.0
+freio = 5.0
+taxa_virar = 0.6
+aderencia_lateral = 8.0
+amortecimento_lateral = 3.0
+limite_equilibrio = 5.0
+peso_automatico = 1.0
+perda_equilibrio = 0.5
+recuperacao_equilibrio = 0.8
+aviso_equilibrio = 0.6
