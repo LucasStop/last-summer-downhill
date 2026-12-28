@@ -4,6 +4,8 @@ extends Resource
 
 @export var nome: String = ""
 @export var trechos: Array[Trecho] = []
+## Distâncias dos riscos de giz no chão, em metros desde a largada, em ordem.
+@export var riscos_giz: PackedFloat32Array = PackedFloat32Array()
 
 
 static func reta(comprimento: float, inclinacao: float, largura: float = 8.0) -> Ladeira:
@@ -27,3 +29,12 @@ func trecho_em(distancia: float) -> Trecho:
 		if distancia < inicio:
 			return trecho
 	return trechos[trechos.size() - 1]
+
+
+## Último risco de giz até a distância dada. A largada conta como risco.
+func ultimo_risco(distancia: float) -> float:
+	var ultimo: float = 0.0
+	for risco: float in riscos_giz:
+		if risco <= distancia:
+			ultimo = maxf(ultimo, risco)
+	return ultimo
