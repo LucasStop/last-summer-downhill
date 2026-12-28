@@ -18,8 +18,6 @@ var descida: Descida
 var semente: int = 0
 ## Faixa que o piloto segue.
 var faixa: float = 0.0
-## Caiu da conexão: o comando dele não vale mais.
-var saiu: bool = false
 
 
 func _ready() -> void:
@@ -42,10 +40,8 @@ func juntar() -> void:
 	virar = Controls.virar()
 	frear = Controls.frear()
 	peso = virar
-	pegar = frear
+	pegar = Controls.pegar()
 
 
 func lista() -> Array:
-	if saiu:
-		return [0.0, false, 0.0, false]
 	return [virar, frear, peso, pegar]

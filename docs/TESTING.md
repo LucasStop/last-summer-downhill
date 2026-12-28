@@ -60,7 +60,7 @@ Critério completo no [PRD](PRD.md). Os arquivos de teste nascem com a história
 | US-03 | Achar peças na rua | `tests/core/pecas_test.gd` | unitário |
 | US-04 | Sempre dá para chegar | `tests/core/ladeira_test.gd` | unitário |
 | US-05 | Jogar sozinho sem internet | `tests/game/solo_test.gd` | integração |
-| US-06 | Todos no mesmo carrinho | `tests/core/funcoes_test.gd` | unitário |
+| US-06 | Todos no mesmo carrinho | `tests/core/funcoes_test.gd`, `tests/core/equipe_test.gd`, `tests/core/buracos_test.gd`, `tests/e2e/two_players.sh` | unitário e E2E |
 | US-07 | Jogar com amigos pela internet | `tests/e2e/two_players.sh` e roteiro manual | E2E e manual |
 | US-08 | Bater e atrapalhar | `tests/core/objetos_test.gd` | unitário |
 | US-09 | Garagem | `tests/core/garagem_test.gd`, `tests/ui/garagem_test.gd` | unitário e componente |

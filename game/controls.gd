@@ -13,11 +13,13 @@ const KEYS: Dictionary[StringName, Array] = {
 	&"jogar": [KEY_E],
 	&"olhar_tras": [KEY_Q],
 	&"pausar": [KEY_ESCAPE],
+	&"pegar": [KEY_SPACE],
 }
 const BUTTONS: Dictionary[StringName, JoyButton] = {
 	&"jogar": JOY_BUTTON_A,
 	&"olhar_tras": JOY_BUTTON_Y,
 	&"pausar": JOY_BUTTON_START,
+	&"pegar": JOY_BUTTON_A,
 }
 ## Eixo e sentido: o analógico vira, o gatilho freia.
 const AXES: Dictionary[StringName, Array] = {
@@ -56,3 +58,8 @@ static func virar() -> float:
 
 static func frear() -> bool:
 	return Input.is_action_pressed(&"frear")
+
+
+## Segurar e pegar, no carrinho dividido.
+static func pegar() -> bool:
+	return Input.is_action_pressed(&"pegar")

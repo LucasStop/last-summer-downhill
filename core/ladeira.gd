@@ -9,6 +9,9 @@ extends Resource
 ## Peças na rua: x é a distância desde a largada, y o desvio da linha central.
 ## A dificuldade usa as primeiras da lista.
 @export var pecas_rua: PackedVector2Array = PackedVector2Array()
+## Buracos, por distância. No carrinho dividido, passar num buraco sem ninguém
+## segurando solta a peça mais frouxa.
+@export var buracos: PackedFloat32Array = PackedFloat32Array()
 
 
 static func reta(comprimento: float, inclinacao: float, largura: float = 8.0) -> Ladeira:
