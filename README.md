@@ -2,7 +2,7 @@
 
 Jogo de descida em carrinho de rolimã para 1 a 4 pessoas, sozinho, contra amigos ou todos no mesmo carrinho. Em inglês, Last Summer Downhill. Do estúdio Draft Take.
 
-Estado: em planejamento, ainda sem código.
+Estado: projeto Godot vazio, exportado para Mac, Windows e Linux; protótipo cinza em andamento.
 
 ## Documentação
 | Documento | Para quê |
@@ -30,7 +30,8 @@ godot --path .
 
 ## Testes
 ```bash
-godot --headless --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://tests
+tests/run.sh                     # suíte do gdUnit4, sem janela
+tests/export.sh Linux            # ou macOS, Windows; precisa dos modelos de exportação da Godot 4.7.2
 gdlint core net game ui tests && gdformat --check core net game ui tests
 ```
 Detalhes em [docs/TESTING.md](docs/TESTING.md).

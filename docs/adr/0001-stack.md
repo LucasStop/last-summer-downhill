@@ -19,6 +19,9 @@ Usar as mesmas ferramentas e versões do Templo Torto. As versões foram conferi
 | Lint e formato | gdtoolkit | formatador da GDQuest | gdlint e gdformat | 4.8.0 |
 | CI | GitHub Actions e setup-godot | godot-ci | Grátis em repositório público | 2.5.0 |
 
+## Conferência das versões
+- 2026-12-28, no projeto vazio: gdUnit4 6.2.3, setup-godot 2.5.0, gdtoolkit 4.8.0 e gitleaks 8.30.1 seguem as mais novas. A Godot 4.8 já saiu; o projeto fica na 4.7.2, como decidido, até o Lucas pedir a troca. netfox e EOSG serão conferidos quando entrarem, em `rede-local` e US-07.
+
 ## Alternativas consideradas
 - **Unity:** madura, mas de código fechado e sem o que já está pronto no Templo Torto.
 - **Biblioteca comum entre os jogos:** adiada. Só vale quando a mesma correção se repetir em vários repositórios.

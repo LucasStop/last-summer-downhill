@@ -82,7 +82,8 @@ Critério completo no [PRD](PRD.md). Os arquivos de teste são planejados e aind
 ## 6. Comandos
 
 ```bash
-godot --headless --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://tests    # unitário + componente + integração
+tests/run.sh    # unitário + componente + integração (gdUnit4 sem janela)
+tests/export.sh Linux    # smoke de exportação; também macOS e Windows
 tests/e2e/two_players.sh    # E2E, a criar na issue rede-local
 tests/visual/capturas.sh    # capturas em janela real, a criar na issue arte
 gdlint core net game ui tests && gdformat --check core net game ui tests    # estático
