@@ -36,4 +36,5 @@ Status: aprovado em 2026-12-25 (Lucas).
 | Arquivo | Autor / fonte | Licença | IA | Alterações |
 |---|---|---|---|---|
 | `design/brand/logo-*`, `design/brand/icone*` | Claude (IA), escolha de Lucas Stopinski | reservada, ver `LICENSE-ASSETS.md` | sim | nenhuma |
+| `assets/ui/icone.png` | cópia de `design/brand/icone.png` | reservada, ver `LICENSE-ASSETS.md` | sim | nenhuma |
 | `design/brand/fonte/GochiHand-Regular.ttf` | Gochi Hand, Google Fonts | SIL OFL 1.1 | não | nenhuma |
