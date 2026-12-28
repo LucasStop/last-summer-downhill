@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="Ladeira" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://core/ladeira.gd" id="1_ladeira"]
+[ext_resource type="Script" path="res://core/trecho.gd" id="2_trecho"]
+
+[sub_resource type="Resource" id="Trecho_1"]
+script = ExtResource("2_trecho")
+comprimento_m = 204.0
+inclinacao_pct = 6.387
+curva_graus = 0.0
+largura_m = 10.0
+
+[sub_resource type="Resource" id="Trecho_2"]
+script = ExtResource("2_trecho")
+comprimento_m = 255.0
+inclinacao_pct = 9.581
+curva_graus = 25.0
+largura_m = 10.0
+
+[sub_resource type="Resource" id="Trecho_3"]
+script = ExtResource("2_trecho")
+comprimento_m = 136.0
+inclinacao_pct = 1.597
+curva_graus = 0.0
+largura_m = 10.0
+
+[sub_resource type="Resource" id="Trecho_4"]
+script = ExtResource("2_trecho")
+comprimento_m = 306.0
+inclinacao_pct = 9.98
+curva_graus = -40.0
+largura_m = 10.0
+
+[sub_resource type="Resource" id="Trecho_5"]
+script = ExtResource("2_trecho")
+comprimento_m = 204.0
+inclinacao_pct = 7.984
+curva_graus = 0.0
+largura_m = 10.0
+
+[sub_resource type="Resource" id="Trecho_6"]
+script = ExtResource("2_trecho")
+comprimento_m = 255.0
+inclinacao_pct = 8.782
+curva_graus = 30.0
+largura_m = 10.0
+
+[sub_resource type="Resource" id="Trecho_7"]
+script = ExtResource("2_trecho")
+comprimento_m = 340.0
+inclinacao_pct = 7.984
+curva_graus = -15.0
+largura_m = 10.0
+
+[resource]
+script = ExtResource("1_ladeira")
+nome = "Montanha de neve"
+trechos = Array[ExtResource("2_trecho")]([SubResource("Trecho_1"), SubResource("Trecho_2"), SubResource("Trecho_3"), SubResource("Trecho_4"), SubResource("Trecho_5"), SubResource("Trecho_6"), SubResource("Trecho_7")])
+riscos_giz = PackedFloat32Array(283.0, 567.0, 850.0, 1133.0, 1417.0)
+pecas_rua = PackedVector2Array(106.0, 0.0, 319.0, 1.5, 531.0, -1.5, 744.0, 0.0, 956.0, -1.5, 1169.0, 1.5, 1381.0, 0.0, 1594.0, 1.5)

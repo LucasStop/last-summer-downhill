@@ -145,6 +145,17 @@ Tempo calculado com esses números, em linha reta e com 10% a mais por curvas e 
 
 "Com 1 roda" é o pior caso: três rodas perdidas desde a largada e nenhuma peça achada. É lento, mas chega.
 
+Medido na conta do protótipo em 2026-12-28 (`tests/core/ladeira_test.gd`, piloto de teste no meio da rua, sem frear), com ladeiras provisórias em `data/ladeiras/` que só respeitam metros e inclinação média; as de verdade vêm nas histórias de cada ladeira:
+
+| Ladeira | Pronto, no médio | Com 1 roda |
+|---|---|---|
+| Rua de casa | 2 min 11 s | 3 min 44 s |
+| Ladeira da escola | 2 min 26 s | 3 min 45 s |
+| Montanha de neve | 2 min 37 s | 3 min 52 s |
+| Olinda | 2 min 25 s | 3 min 23 s |
+| Ouro Preto | 2 min 30 s | 3 min 13 s |
+| Vulcão | 2 min 42 s | 3 min 25 s |
+
 ## 5. Controles (proposta)
 
 | Ação | Teclado e mouse | Controle |
