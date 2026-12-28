@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="Ladeira" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://core/ladeira.gd" id="1_ladeira"]
+[ext_resource type="Script" path="res://core/trecho.gd" id="2_trecho"]
+
+[sub_resource type="Resource" id="Trecho_1"]
+script = ExtResource("2_trecho")
+comprimento_m = 144.0
+inclinacao_pct = 5.19
+curva_graus = 0.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_2"]
+script = ExtResource("2_trecho")
+comprimento_m = 180.0
+inclinacao_pct = 7.784
+curva_graus = 25.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_3"]
+script = ExtResource("2_trecho")
+comprimento_m = 96.0
+inclinacao_pct = 1.297
+curva_graus = 0.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_4"]
+script = ExtResource("2_trecho")
+comprimento_m = 216.0
+inclinacao_pct = 8.109
+curva_graus = -40.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_5"]
+script = ExtResource("2_trecho")
+comprimento_m = 144.0
+inclinacao_pct = 6.487
+curva_graus = 0.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_6"]
+script = ExtResource("2_trecho")
+comprimento_m = 180.0
+inclinacao_pct = 7.136
+curva_graus = 30.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_7"]
+script = ExtResource("2_trecho")
+comprimento_m = 240.0
+inclinacao_pct = 6.487
+curva_graus = -15.0
+largura_m = 8.0
+
+[resource]
+script = ExtResource("1_ladeira")
+nome = "Rua de casa"
+trechos = Array[ExtResource("2_trecho")]([SubResource("Trecho_1"), SubResource("Trecho_2"), SubResource("Trecho_3"), SubResource("Trecho_4"), SubResource("Trecho_5"), SubResource("Trecho_6"), SubResource("Trecho_7")])
+riscos_giz = PackedFloat32Array(200.0, 400.0, 600.0, 800.0, 1000.0)
+pecas_rua = PackedVector2Array(75.0, 0.0, 225.0, 1.5, 375.0, -1.5, 525.0, 0.0, 675.0, -1.5, 825.0, 1.5, 975.0, 0.0, 1125.0, 1.5)
