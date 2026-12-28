@@ -109,7 +109,7 @@ Sozinho, com fantasma da melhor descida (proposta). O tempo é guardado por lade
 - **Pausa sozinho:** o jogo para. **Pausa online:** só abre o menu de quem pausou.
 
 ## 4. Números de balanceamento
-Todos são proposta e moram em um arquivo de dados.
+Todos são proposta e moram em um arquivo de dados: `data/balanco.tres`.
 
 | Número | Valor inicial |
 |---|---|
@@ -119,6 +119,13 @@ Todos são proposta e moram em um arquivo de dados.
 | Freio | 5 m/s²; com o pé, 2,5 |
 | Impulso de balde d'água em quem é atingido | desequilíbrio por 1 s |
 | Diferença entre o melhor e o pior carrinho montado | até 5% do tempo |
+| Empurrão com o pé: aceleração (proposta do protótipo) | 1 m/s² |
+| Força de curva pedida (proposta do protótipo) | volante × velocidade × 0,6 por segundo |
+| Força de curva que as rodas seguram (proposta do protótipo) | 8 m/s² |
+| Força de curva aguentada antes de perder o equilíbrio (proposta do protótipo) | 5 m/s², mais 1 do peso automático |
+| Equilíbrio perdido acima do limite (proposta do protótipo) | 0,5 por segundo para cada m/s² a mais |
+| Equilíbrio recuperado (proposta do protótipo) | 0,8 por segundo |
+| Aviso de tombo (proposta do protótipo) | treme e chia ao perder equilíbrio ou abaixo de 60% |
 
 ### Ladeiras
 Tempo calculado com esses números, em linha reta e com 10% a mais por curvas e freadas.

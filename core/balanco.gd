@@ -1,0 +1,38 @@
+class_name Balanco
+extends Resource
+## Números de balanceamento da descida. Os valores ficam em data/balanco.tres;
+## o código nunca repete um número daqui. Origem: GDD, seção 4.
+
+## Duração de um passo fixo da simulação.
+@export var passo_s: float = 1.0 / 60.0
+@export var gravidade: float = 9.81
+
+@export_group("Descida")
+## Coeficiente de atrito com as quatro rodas.
+@export var atrito_rodas: float = 0.02
+## Resistência do ar, por metro: desaceleração = valor × velocidade².
+@export var resistencia_ar: float = 0.004
+## Abaixo desta velocidade a criança empurra com o pé, sem botão.
+@export var empurrao_ate_ms: float = 3.0
+## Aceleração do empurrão com o pé.
+@export var empurrao_aceleracao: float = 1.0
+## Desaceleração do freio.
+@export var freio: float = 5.0
+
+@export_group("Curva e equilíbrio")
+## Força de curva pedida por unidade de volante e de velocidade (1/s).
+@export var taxa_virar: float = 0.6
+## Maior aceleração lateral que as rodas seguram.
+@export var aderencia_lateral: float = 8.0
+## Quanto a velocidade lateral some a cada segundo.
+@export var amortecimento_lateral: float = 3.0
+## Força de curva aguentada antes de perder o equilíbrio (m/s²).
+@export var limite_equilibrio: float = 5.0
+## Folga do peso do corpo indo para a curva sozinho, no carrinho individual.
+@export var peso_automatico: float = 1.0
+## Equilíbrio perdido por segundo para cada m/s² acima do limite.
+@export var perda_equilibrio: float = 0.5
+## Equilíbrio recuperado por segundo dentro do limite.
+@export var recuperacao_equilibrio: float = 0.8
+## Abaixo deste equilíbrio o carrinho treme e chia, mesmo sem perder mais.
+@export var aviso_equilibrio: float = 0.6
