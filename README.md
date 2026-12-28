@@ -2,7 +2,12 @@
 
 Jogo de descida em carrinho de rolimã para 1 a 4 pessoas, sozinho, contra amigos ou todos no mesmo carrinho. Em inglês, Last Summer Downhill. Do estúdio Draft Take.
 
-Estado: projeto Godot vazio, exportado para Mac, Windows e Linux; protótipo cinza em andamento.
+Estado: protótipo cinza em andamento. Já dá para descer sozinho qualquer das seis ladeiras provisórias.
+
+```bash
+godot --path . -- --ladeira=olinda --dificuldade=facil   # A e D viram, S ou Espaço freia, Esc pausa
+godot --path . -- --piloto                                # o computador desce sozinho
+```
 
 ## Documentação
 | Documento | Para quê |

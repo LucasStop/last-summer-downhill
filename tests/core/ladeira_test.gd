@@ -2,7 +2,6 @@ extends GdUnitTestSuite
 ## Ladeira: linha central em trechos. US-04: com uma roda só, toda ladeira chega ao fim
 ## nas três dificuldades, e nenhum trecho para o carrinho.
 
-const Piloto := preload("res://tests/core/piloto.gd")
 const BALANCO: String = "res://data/balanco.tres"
 const LADEIRAS: Array[String] = [
 	"rua_de_casa",
