@@ -29,6 +29,9 @@ extends Resource
 ## Puxão lateral por roda perdida, em 1/s: aceleração = valor × rodas × velocidade.
 @export var puxao_por_roda: float = 0.06
 
+## Distância lateral até onde o carrinho pega a peça ao passar por ela.
+@export var raio_pegar_m: float = 1.2
+
 @export_group("Tombo e volta")
 ## Tempo para levantar depois do tombo, parado e sem controle.
 @export var levantar_s: float = 1.5

@@ -15,6 +15,7 @@ atrito_por_roda = 0.01
 freio_pe = 2.5
 fator_limite_sem_assento = 0.7
 puxao_por_roda = 0.06
+raio_pegar_m = 1.2
 levantar_s = 1.5
 volta_s = 4.0
 rodas_na_volta = 2

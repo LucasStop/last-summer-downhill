@@ -44,6 +44,17 @@ func perder_proxima() -> int:
 	return NENHUMA
 
 
+## Conserta a falta mais grave (a última da ordem de perda) e devolve qual foi,
+## ou NENHUMA se não faltava nada.
+func consertar_mais_grave() -> int:
+	for i: int in range(ORDEM_PERDA.size() - 1, -1, -1):
+		var peca: Peca = ORDEM_PERDA[i]
+		if falta(peca):
+			faltando.erase(peca)
+			return peca
+	return NENHUMA
+
+
 ## Deixa o carrinho com o número de rodas dado, sem mexer nas outras peças.
 func ficar_com_rodas(quantas: int) -> void:
 	for roda: Peca in RODAS:
