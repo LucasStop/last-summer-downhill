@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Dificuldade" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/dificuldade.gd" id="1_dificuldade"]
+
+[resource]
+script = ExtResource("1_dificuldade")
+nome = "fácil"
+batida_derruba_ms = 9.0
+pecas_achadas = 8

@@ -6,6 +6,9 @@ extends Resource
 @export var trechos: Array[Trecho] = []
 ## Distâncias dos riscos de giz no chão, em metros desde a largada, em ordem.
 @export var riscos_giz: PackedFloat32Array = PackedFloat32Array()
+## Peças na rua: x é a distância desde a largada, y o desvio da linha central.
+## A dificuldade usa as primeiras da lista.
+@export var pecas_rua: PackedVector2Array = PackedVector2Array()
 
 
 static func reta(comprimento: float, inclinacao: float, largura: float = 8.0) -> Ladeira:

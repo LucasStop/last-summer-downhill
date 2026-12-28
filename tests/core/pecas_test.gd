@@ -203,3 +203,90 @@ func test_ficar_com_rodas_mantem_as_outras_faltas() -> void:
 	assert_int(pecas.rodas_faltando()).is_equal(2)
 	assert_bool(pecas.falta(P.ENFEITE)).is_true()
 	assert_int(pecas.perder_proxima()).is_equal(P.ASSENTO)
+
+
+# US-03: achar peças na rua. A falta mais grave é consertada na hora e a peça fica
+# guardada ao chegar; sem falta, ela só é guardada.
+
+
+func _ladeira_com_pecas() -> Ladeira:
+	var ladeira: Ladeira = Ladeira.reta(400.0, 8.0)
+	ladeira.pecas_rua = PackedVector2Array(
+		[Vector2(50.0, 0.0), Vector2(150.0, 0.0), Vector2(250.0, 3.0)]
+	)
+	return ladeira
+
+
+func _ate_passar(descida: Descida, distancia: float) -> void:
+	while descida.carrinho.distancia < distancia and not descida.chegou:
+		descida.passo(0.0, false)
+
+
+func test_consertar_a_falta_mais_grave_primeiro() -> void:
+	var pecas: Pecas = Pecas.new()
+	pecas.faltando.assign([P.ENFEITE, P.ASSENTO, P.FREIO, P.RODA_1, P.RODA_2])
+	assert_int(pecas.consertar_mais_grave()).is_equal(P.RODA_2)
+	assert_int(pecas.consertar_mais_grave()).is_equal(P.RODA_1)
+	assert_int(pecas.consertar_mais_grave()).is_equal(P.FREIO)
+	assert_int(pecas.consertar_mais_grave()).is_equal(P.ASSENTO)
+	assert_int(pecas.consertar_mais_grave()).is_equal(P.ENFEITE)
+	assert_int(pecas.consertar_mais_grave()).is_equal(Pecas.NENHUMA)
+
+
+func test_peca_na_rua_conserta_na_hora() -> void:
+	var descida: Descida = Descida.new(balanco, _ladeira_com_pecas())
+	descida.carrinho.pecas.faltando.assign([P.ENFEITE, P.ASSENTO, P.RODA_1])
+	_ate_passar(descida, 50.0)
+	assert_int(descida.ultima_consertada).is_equal(P.RODA_1)
+	assert_int(descida.carrinho.pecas.rodas_faltando()).is_equal(0)
+	assert_int(descida.achadas).is_equal(1)
+	assert_int(descida.guardadas).is_equal(0)
+
+
+func test_peca_guardada_so_ao_chegar() -> void:
+	var descida: Descida = Descida.new(balanco, _ladeira_com_pecas())
+	descida.carrinho.pecas.faltando.assign([P.ENFEITE])
+	_ate_passar(descida, 1000.0)
+	assert_bool(descida.chegou).is_true()
+	assert_int(descida.achadas).is_equal(2)
+	assert_int(descida.guardadas).is_equal(2)
+	assert_array(descida.carrinho.pecas.faltando).is_empty()
+
+
+func test_sem_falta_a_peca_so_e_guardada() -> void:
+	var descida: Descida = Descida.new(balanco, _ladeira_com_pecas())
+	_ate_passar(descida, 60.0)
+	assert_int(descida.achadas).is_equal(1)
+	assert_int(descida.ultima_consertada).is_equal(Pecas.NENHUMA)
+	assert_array(descida.carrinho.pecas.faltando).is_empty()
+
+
+func test_peca_longe_da_linha_fica_para_tras() -> void:
+	var descida: Descida = Descida.new(balanco, _ladeira_com_pecas())
+	_ate_passar(descida, 260.0)
+	assert_int(descida.achadas).is_equal(2)
+	assert_int(descida.pecas_rua.size()).is_equal(0)
+
+
+func test_dificuldade_decide_quantas_pecas_aparecem() -> void:
+	var ladeira: Ladeira = Ladeira.reta(1000.0, 8.0)
+	for i: int in 8:
+		ladeira.pecas_rua.append(Vector2(100.0 + i * 100.0, 0.0))
+	for nome: String in ["facil", "medio", "dificil"]:
+		var dificuldade: Dificuldade = load("res://data/dificuldades/%s.tres" % nome)
+		var descida: Descida = Descida.new(balanco, ladeira, dificuldade)
+		assert_int(descida.pecas_rua.size()).is_equal(dificuldade.pecas_achadas)
+	var facil: Dificuldade = load("res://data/dificuldades/facil.tres")
+	var dificil: Dificuldade = load("res://data/dificuldades/dificil.tres")
+	assert_int(facil.pecas_achadas).is_equal(8)
+	assert_int(dificil.pecas_achadas).is_equal(4)
+
+
+func test_batida_forte_derruba_conforme_a_dificuldade() -> void:
+	var medio: Dificuldade = load("res://data/dificuldades/medio.tres")
+	var descida: Descida = Descida.new(balanco, Ladeira.reta(1000.0, 8.0), medio)
+	assert_bool(descida.bater(medio.batida_derruba_ms - 0.5)).is_false()
+	assert_int(descida.tombos).is_equal(0)
+	assert_bool(descida.bater(medio.batida_derruba_ms)).is_true()
+	assert_int(descida.ultima_perdida).is_equal(P.ENFEITE)
+	assert_bool(descida.bater(20.0)).is_false()
