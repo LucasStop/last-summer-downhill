@@ -112,3 +112,26 @@ func test_equilibrio_volta_quando_endireita() -> void:
 		carrinho.passo(0.0, false)
 	assert_bool(carrinho.avisando).is_false()
 	assert_float(carrinho.equilibrio).is_equal(1.0)
+
+
+func test_peso_manual_certo_aguenta_mais_que_o_errado() -> void:
+	var certo: Carrinho = _carrinho(10.0, 12.0)
+	var errado: Carrinho = _carrinho(10.0, 12.0)
+	for carrinho: Carrinho in [certo, errado]:
+		carrinho.peso_manual = true
+	certo.peso = 1.0
+	errado.peso = -1.0
+	for i: int in _segundos(0.5):
+		certo.passo(0.85, false)
+		errado.passo(0.85, false)
+	assert_bool(certo.avisando).is_false()
+	assert_bool(errado.avisando).is_true()
+
+
+func test_sem_peso_no_carrinho_dividido_perde_a_folga_automatica() -> void:
+	var individual: Carrinho = _carrinho(10.0, 12.0)
+	var dividido: Carrinho = _carrinho(10.0, 12.0)
+	dividido.peso_manual = true
+	individual.passo(0.5, false)
+	dividido.passo(0.5, false)
+	assert_float(dividido.limite_equilibrio()).is_less(individual.limite_equilibrio())

@@ -8,6 +8,11 @@ var ladeira: Ladeira
 var pecas: Pecas = Pecas.new()
 ## Lado para onde a roda que falta puxa: 1 direita, -1 esquerda.
 var lado_puxao: float = 1.0
+## No carrinho dividido, alguém cuida do peso: sem a folga automática, conta a
+## inclinação que essa pessoa pede.
+var peso_manual: bool = false
+## Inclinação pedida, de -1 (esquerda) a 1 (direita).
+var peso: float = 0.0
 
 ## Metros percorridos desde a largada.
 var distancia: float = 0.0
@@ -24,6 +29,9 @@ var avisando: bool = false
 ## Verdadeiro só no passo em que o equilíbrio acabou.
 var tombou: bool = false
 var empurrando: bool = false
+
+## Lado da curva pedida no último passo, para saber se o peso foi para o lado certo.
+var _lado_curva: float = 0.0
 
 
 func _init(p_balanco: Balanco, p_ladeira: Ladeira) -> void:
@@ -53,7 +61,10 @@ func limite_equilibrio() -> float:
 	var limite: float = balanco.limite_equilibrio
 	if pecas.falta(Pecas.Peca.ASSENTO):
 		limite *= balanco.fator_limite_sem_assento
-	return limite + balanco.peso_automatico
+	if not peso_manual:
+		return limite + balanco.peso_automatico
+	# Inclinar para o lado da curva dá folga; para o outro, tira.
+	return maxf(0.0, limite + clampf(peso, -1.0, 1.0) * _lado_curva * balanco.peso_manual_max)
 
 
 ## Aceleração lateral da roda que falta, que puxa o carrinho para um lado.
@@ -80,6 +91,7 @@ func _avancar(inclinacao: float, frear: bool, dt: float) -> void:
 
 
 func _virar(virar: float, curvatura: float, dt: float) -> void:
+	_lado_curva = signf(virar)
 	carga_lateral = absf(virar) * velocidade * balanco.taxa_virar
 	var comando: float = signf(virar) * minf(carga_lateral, balanco.aderencia_lateral)
 	var lateral: float = comando - velocidade * velocidade * curvatura + puxao()
