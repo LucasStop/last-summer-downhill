@@ -48,7 +48,14 @@ func test_nada_da_rede_nem_da_epic_e_carregado() -> void:
 		var script: Script = no.get_script() as Script
 		if script:
 			assert_str(script.resource_path).not_contains("res://net/")
-	assert_bool(DirAccess.dir_exists_absolute("res://addons/epic-online-services-godot")).is_false()
+	var main: Node = runner.scene()
+	assert_object(main.session).is_null()
+	assert_object(main.room).is_null()
+	# A sala da Epic só é carregada pelo caminho, no modo online.
+	assert_str(FileAccess.get_file_as_string("res://game/main.gd")).not_contains("EosRoom")
+	var projeto: String = FileAccess.get_file_as_string("res://project.godot")
+	assert_str(projeto).not_contains("epic-online-services-godot/plugin")
+	assert_str(projeto).not_contains("credentials/")
 	for autoload: String in ProjectSettings.get_property_list().map(
 		func(p: Dictionary) -> String: return p.name
 	):

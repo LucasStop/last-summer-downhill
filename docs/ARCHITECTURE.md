@@ -28,7 +28,7 @@ Não existem: servidor próprio, API, banco de dados, contas e tarefas agendadas
 ### O que vem do Templo Torto
 Copiado, sem biblioteca comum: `game/controls.gd`, `game/save/`, `net/session.gd`, `net/eos.gd`, `ui/ui_kit.gd`, tela de opções, `tests/run.sh` e `tests/export.sh`. Conferir na cópia o que era só do templo.
 
-No projeto vazio (issue `esqueleto`) entraram `tests/run.sh`, `tests/export.sh`, a base do `project.godot` e do `export_presets.cfg`. Na US-05 entrou `game/controls.gd`, sem mouse e com o gatilho para frear. Na `rede-local` entraram `net/session.gd` (sem mudança, só a porta) e o `udp_proxy.py` dos testes. O resto chega com a história que usa: EOS na US-07, save na US-14, ui_kit e opções na US-15.
+No projeto vazio (issue `esqueleto`) entraram `tests/run.sh`, `tests/export.sh`, a base do `project.godot` e do `export_presets.cfg`. Na US-05 entrou `game/controls.gd`, sem mouse e com o gatilho para frear. Na `rede-local` entraram `net/session.gd` (sem mudança, só a porta) e o `udp_proxy.py` dos testes. Na US-07 entraram `net/eos.gd` (sala "ferias"), o `download.sh` do EOSG e os testes de `tests/net/`. O resto chega com a história que usa: save na US-14, ui_kit e opções na US-15.
 
 ## 3. Diagrama
 
@@ -50,7 +50,7 @@ Regra de dependência: `core/` não conhece ninguém. Só `net/` conhece ENet e 
 ## 4. Fluxos principais
 
 ### Sozinho (US-05)
-A mesma descida roda com um anfitrião local e nenhum convidado. Nada de `net/eos.gd` é carregado, então falta de internet, de cadastro ou do addon não impede jogar.
+A mesma descida roda com um anfitrião local e nenhum convidado. Nada de `net/eos.gd` é carregado: a cena só o carrega pelo caminho, com `--online`. Falta de internet, de cadastro ou do addon não impede jogar.
 
 ### Descida (US-01 a US-04)
 1. A ladeira é uma linha central com largura, inclinação e piso por trecho, em `data/`.

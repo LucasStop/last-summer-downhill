@@ -1,3 +1,4 @@
+class_name Main
 extends Node3D
 ## Protótipo cinza (US-05): uma ladeira abre direto, sem menu, e desce da largada à
 ## chegada sem internet. Nada de net/ é carregado aqui.
@@ -7,6 +8,8 @@ extends Node3D
 ## `--entrar=127.0.0.1`; `--porta=N`, `--junto` (todos no mesmo carrinho),
 ## `--ruido=N` (o piloto freia em pulsos), `--colado` (os pilotos se batem),
 ## `--registro=arquivo.csv` e `--sair-ao-chegar`.
+## Pela internet, com a Epic (US-07): `--online --jogadores=2` cria a sala e mostra o
+## código na tela; `--online --codigo=ABCDE` entra nela.
 
 const TITULO: String = "Últimas Férias"
 const BALANCO: String = "res://data/balanco.tres"
@@ -14,6 +17,8 @@ const LADEIRA_PADRAO: String = "rua_de_casa"
 const DIFICULDADE_PADRAO: String = "medio"
 const CAMERA_ATRAS_M: float = 6.0
 const CAMERA_ALTURA_M: float = 2.5
+## Prazo para a Epic apagar a sala ao fechar o jogo.
+const CLOSE_SECONDS: float = 3.0
 const NOMES_PECAS: Dictionary[int, String] = {
 	Pecas.Peca.ENFEITE: "enfeite",
 	Pecas.Peca.ASSENTO: "assento",
@@ -22,6 +27,23 @@ const NOMES_PECAS: Dictionary[int, String] = {
 	Pecas.Peca.RODA_2: "roda",
 	Pecas.Peca.RODA_3: "roda",
 	Pecas.Peca.RODA_4: "roda",
+}
+const SALA_ONLINE: String = "res://net/eos.gd"
+const AVISOS_EPIC: Dictionary[String, String] = {
+	"NO_ADDON": "Sem o addon da Epic: dá para jogar sozinho ou na rede local.",
+	"NO_CREDENTIALS": "Este build não tem o cadastro da Epic.",
+	"NO_INTERNET": "Sem internet: dá para jogar sozinho.",
+	"WRONG_CODE": "Nenhuma sala com esse código.",
+	"ROOM_FULL": "A sala está cheia.",
+	"OLD_VERSION": "A sala é de outra versão do jogo.",
+	"SAME_PLAYER": "Essa sala é sua mesmo: entre de outro computador.",
+	"SERVICE": "A Epic não respondeu. Tente de novo.",
+}
+## No protótipo a sala é só texto: a tela vem na issue de interface.
+const AVISOS_SALA: Dictionary[int, String] = {
+	Session.Reason.HOST_LEFT: "Quem hospeda saiu, ou a internet caiu. A descida acabou.",
+	Session.Reason.CONNECT_FAILED: "Não deu para entrar na sala.",
+	Session.Reason.REFUSED: "A sala está cheia ou a descida já começou.",
 }
 const NOMES_FUNCOES: Dictionary[int, String] = {
 	Funcoes.Funcao.VIRAR: "virar (A e D)",
@@ -39,6 +61,11 @@ var descida: Descida
 var pista: Pista
 var session: Session
 var partida: Partida
+## Sala da Epic (`net/eos.gd`), só no modo online. Carregada pelo caminho, para o
+## jogo sozinho não depender dela nem do addon (US-05).
+var room: Node
+## O que a tela diz da sala: o código para quem hospeda, ou por que não deu.
+var aviso_sala: String = ""
 ## Com amigos, sem menu: o host espera esta quantidade de gente e começa.
 var jogadores_esperados: int = 2
 var junto: bool = false
@@ -48,6 +75,8 @@ var colado: bool = false
 var ruido: int = 0
 var registro: String = ""
 var _rede: String = ""
+var _online: bool = false
+var _codigo: String = ""
 var _endereco: String = "127.0.0.1"
 var _porta: int = Session.PORT
 var _outros: Array[Node3D] = []
@@ -135,6 +164,14 @@ func _ler_argumentos(args: PackedStringArray) -> void:
 			_captura_apos_s = arg.trim_prefix("--captura-apos=").to_float()
 		elif arg == "--host":
 			_rede = "host"
+		elif arg == "--online":
+			_online = true
+			if _rede == "":
+				_rede = "host"
+		elif arg.begins_with("--codigo="):
+			_online = true
+			_rede = "entrar"
+			_codigo = arg.trim_prefix("--codigo=")
 		elif arg.begins_with("--entrar="):
 			_rede = "entrar"
 			_endereco = arg.trim_prefix("--entrar=")
@@ -166,16 +203,93 @@ func _abrir_sala() -> void:
 	add_child(session)
 	session.ended.connect(_on_sala_fechou)
 	session.peer_left.connect(_on_alguem_saiu)
-	var erro: Error
 	if _rede == "host":
 		session.capacity = jogadores_esperados
-		erro = session.host(_porta)
 		NetworkTime.after_client_sync.connect(_on_convidado_pronto)
+	if _online:
+		_abrir_sala_online()
+		return
+	var erro: Error
+	if _rede == "host":
+		erro = session.host(_porta)
 	else:
 		erro = session.join(_endereco, _porta)
 	print("SALA %s %s porta %d" % [_rede, error_string(erro), _porta])
 	if erro != OK:
 		get_tree().quit(1)
+
+
+## Pela Epic: o código aparece na tela de quem hospeda e nunca vai para o log.
+func _abrir_sala_online() -> void:
+	var sala: Script = load(SALA_ONLINE)
+	var falhas: Dictionary = sala.get_script_constant_map()["Failure"]
+	room = sala.new(session)
+	add_child(room)
+	get_tree().auto_accept_quit = false
+	aviso_sala = "Conectando à Epic..."
+	var falha: int
+	if _rede == "host":
+		falha = await room.host()
+	else:
+		falha = await room.join(_codigo)
+	var nome: String = falhas.find_key(falha)
+	print("SALA online %s %s" % [_rede, nome])
+	if nome != "NONE":
+		aviso_sala = AVISOS_EPIC.get(nome, "A sala não abriu.")
+		_mostrar_sem_descida()
+		return
+	if _rede == "host":
+		aviso_sala = "Código da sala: %s" % room.code
+	else:
+		aviso_sala = "Na sala. Esperando a largada..."
+	_mostrar_sem_descida()
+
+
+## Antes da largada não há descida para desenhar: só o aviso da sala.
+func _mostrar_sem_descida() -> void:
+	if descida == null:
+		_texto.text = aviso_sala
+
+
+## Sai da sala. Quem hospeda apaga a sala na Epic.
+func leave() -> void:
+	if room != null:
+		var velha: Node = room
+		room = null
+		velha.leave()
+		_retire(velha)
+	if session != null:
+		session.leave()
+
+
+## A Epic pode ainda estar apagando a sala: liberado agora, o nó não ouviria a
+## resposta.
+func _retire(velha: Node) -> void:
+	if not is_inside_tree():
+		return
+	get_tree().create_timer(CLOSE_SECONDS).timeout.connect(
+		func() -> void:
+			if is_instance_valid(velha) and not velha.is_busy():
+				velha.queue_free()
+	)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and room != null:
+		_close_room(get_tree().quit)
+
+
+## Sair direto deixaria na Epic uma sala sem ninguém, que o código ainda acha.
+func _close_room(then: Callable) -> void:
+	if room == null:
+		then.call()
+		return
+	if room.code == "":
+		then.call()
+		return
+	room.closed.connect(then, CONNECT_ONE_SHOT)
+	get_tree().create_timer(CLOSE_SECONDS).timeout.connect(then)
+	room.leave()
 
 
 ## Só no host: com todos dentro e de relógio acertado, a descida começa.
@@ -299,6 +413,8 @@ func _on_alguem_saiu(id: int) -> void:
 
 func _on_sala_fechou(motivo: Session.Reason) -> void:
 	print("SALA FECHOU %s" % Session.Reason.find_key(motivo))
+	aviso_sala = AVISOS_SALA.get(motivo, "")
+	_mostrar_sem_descida()
 	if sair_ao_chegar or partida == null:
 		get_tree().quit()
 
@@ -374,6 +490,8 @@ func texto_painel() -> String:
 		linhas.append("CUIDADO: vai tombar!")
 	if partida != null and partida.equipe != null:
 		linhas.append_array(_linhas_da_equipe())
+	if aviso_sala != "" and (_rede == "host" or session == null or not session.is_open()):
+		linhas.append(aviso_sala)
 	match descida.estado:
 		Descida.Estado.LEVANTANDO:
 			linhas.append("Tombou! Levantando...")

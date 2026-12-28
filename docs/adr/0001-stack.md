@@ -20,7 +20,7 @@ Usar as mesmas ferramentas e versões do Templo Torto. As versões foram conferi
 | CI | GitHub Actions e setup-godot | godot-ci | Grátis em repositório público | 2.5.0 |
 
 ## Conferência das versões
-- 2026-12-28, no projeto vazio: gdUnit4 6.2.3, setup-godot 2.5.0, gdtoolkit 4.8.0 e gitleaks 8.30.1 seguem as mais novas. A Godot 4.8 já saiu; o projeto fica na 4.7.2, como decidido, até o Lucas pedir a troca. Na `rede-local`, o netfox 1.49.12 segue o mais novo e entrou igual ao do Templo Torto (conferido contra a tag oficial). O EOSG será conferido na US-07.
+- 2026-12-28, no projeto vazio: gdUnit4 6.2.3, setup-godot 2.5.0, gdtoolkit 4.8.0 e gitleaks 8.30.1 seguem as mais novas. A Godot 4.8 já saiu; o projeto fica na 4.7.2, como decidido, até o Lucas pedir a troca. Na `rede-local`, o netfox 1.49.12 segue o mais novo e entrou igual ao do Templo Torto (conferido contra a tag oficial). Na US-07, o EOSG 3.1.0 segue o mais novo e entrou com o mesmo `download.sh` do Templo Torto, que confere o SHA-256 de cada pacote.
 
 ## Alternativas consideradas
 - **Unity:** madura, mas de código fechado e sem o que já está pronto no Templo Torto.

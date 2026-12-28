@@ -7,7 +7,11 @@ Estado: protótipo cinza em andamento. Já dá para descer sozinho qualquer das 
 ```bash
 godot --path . -- --ladeira=olinda --dificuldade=facil   # A e D viram, S ou Espaço freia, Esc pausa
 godot --path . -- --piloto                                # o computador desce sozinho
+godot --path . -- --host --jogadores=2                    # rede local; no outro: --entrar=IP
+godot --path . -- --online --jogadores=2                  # pela Epic; no outro: --online --codigo=ABCDE
 ```
+
+Online precisa do addon da Epic (`addons/epic-online-services-godot/download.sh`) e do cadastro no `.env`. Para gerar builds com o cadastro dentro, só para teste: `tests/build_online.sh`.
 
 ## Documentação
 | Documento | Para quê |
