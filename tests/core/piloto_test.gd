@@ -32,3 +32,10 @@ func test_nunca_passa_do_limite_de_equilibrio() -> void:
 	for i: int in 3000:
 		carrinho.passo(Piloto.virar(carrinho), false)
 		assert_bool(carrinho.avisando).is_false()
+
+
+func test_segue_a_faixa_pedida() -> void:
+	var carrinho: Carrinho = _carrinho(Ladeira.reta(2000.0, 6.0))
+	for i: int in 900:
+		carrinho.passo(Piloto.virar(carrinho, 1.5), false)
+	assert_float(carrinho.desvio).is_equal_approx(1.5, 0.2)

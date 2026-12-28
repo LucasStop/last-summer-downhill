@@ -27,7 +27,7 @@ Perfil: jogo · Stack: Godot 4.7.2 (GDScript tipado) (ver `.projeto.yml`)
 - Instalar: `uv tool install --python 3.11 gdtoolkit==4.8.0 && lefthook install` (o hook também precisa do `gitleaks` 8.30.1 no PATH)
 - Dev: `godot --path .`
 - Build: `tests/export.sh macOS` (ou `Windows`, `Linux`); o CI gera os três e guarda como artefato por 14 dias
-- Testes: `tests/run.sh` (mesmo comando do gdUnit4, com entrada fechada para não travar em erro de compilação) · E2E: `tests/e2e/two_players.sh`, a criar na issue `rede-local`
+- Testes: `tests/run.sh` (mesmo comando do gdUnit4, com entrada fechada para não travar em erro de compilação) · E2E: `tests/e2e/two_players.sh` (duas instâncias com 100 ms; `cinco` para as cinco descidas do ADR 0002)
 - Lint/typecheck: `gdlint core net game ui tests && gdformat --check core net game ui tests`
 
 ## Convenções

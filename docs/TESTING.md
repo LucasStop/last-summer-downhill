@@ -84,7 +84,8 @@ Critério completo no [PRD](PRD.md). Os arquivos de teste nascem com a história
 ```bash
 tests/run.sh    # unitário + componente + integração (gdUnit4 sem janela)
 tests/export.sh Linux    # smoke de exportação; também macOS e Windows
-tests/e2e/two_players.sh    # E2E, a criar na issue rede-local
+tests/e2e/two_players.sh    # E2E de rede: duas instâncias, 100 ms, três modos e a queda do convidado
+tests/e2e/two_players.sh cinco    # as cinco descidas seguidas de cada modo do ADR 0002, na rua de casa
 tests/visual/capturas.sh    # capturas em janela real, a criar na issue arte
 gdlint core net game ui tests && gdformat --check core net game ui tests    # estático
 ```

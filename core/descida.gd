@@ -25,6 +25,10 @@ var achadas: int = 0
 var guardadas: int = 0
 ## Peças ainda na rua, por distância.
 var pecas_rua: PackedVector2Array = PackedVector2Array()
+## No carrinho dividido, alguém está pegando peças ao lado.
+var pegando: bool = false
+## Quem caiu da conexão: o carrinho encosta e some (GDD, casos de borda).
+var abandonou: bool = false
 
 var _espera: int = 0
 var _rodas_na_volta: bool = false
@@ -39,7 +43,7 @@ func _init(p_balanco: Balanco, p_ladeira: Ladeira, p_dificuldade: Dificuldade = 
 
 
 func passo(virar: float, frear: bool) -> void:
-	if chegou:
+	if chegou or abandonou:
 		return
 	passos += 1
 	if estado != Estado.DESCENDO:
@@ -78,7 +82,7 @@ func _pegar_pecas(antes: float) -> void:
 	for peca: Vector2 in pecas_rua:
 		if peca.x > carrinho.distancia:
 			restantes.append(peca)
-		elif peca.x > antes and absf(carrinho.desvio - peca.y) <= balanco.raio_pegar_m:
+		elif peca.x > antes and absf(carrinho.desvio - peca.y) <= _raio_pegar():
 			achadas += 1
 			ultima_consertada = carrinho.pecas.consertar_mais_grave()
 	pecas_rua = restantes
@@ -130,3 +134,60 @@ func _esperar() -> void:
 		if _rodas_na_volta:
 			carrinho.pecas.ficar_com_rodas(balanco.rodas_na_volta)
 	estado = Estado.DESCENDO
+
+
+func _raio_pegar() -> float:
+	return balanco.raio_pegar_ao_lado_m if pegando else balanco.raio_pegar_m
+
+
+## Tudo o que muda durante a descida, para a rede guardar e voltar no tempo.
+func salvar() -> Array:
+	var c: Carrinho = carrinho
+	return [
+		c.distancia,
+		c.desvio,
+		c.velocidade,
+		c.velocidade_lateral,
+		c.equilibrio,
+		PackedInt32Array(c.pecas.faltando),
+		estado,
+		passos,
+		chegou,
+		tombos,
+		voltas,
+		ultima_perdida,
+		ultima_consertada,
+		achadas,
+		guardadas,
+		pecas_rua,
+		_espera,
+		_rodas_na_volta,
+		abandonou,
+	]
+
+
+func carregar(dados: Array) -> void:
+	if dados.size() != 19:
+		return
+	var c: Carrinho = carrinho
+	c.distancia = dados[0]
+	c.desvio = dados[1]
+	c.velocidade = dados[2]
+	c.velocidade_lateral = dados[3]
+	c.equilibrio = dados[4]
+	c.pecas.faltando.clear()
+	for peca: int in dados[5] as PackedInt32Array:
+		c.pecas.faltando.append(peca as Pecas.Peca)
+	estado = dados[6] as Estado
+	passos = dados[7]
+	chegou = dados[8]
+	tombos = dados[9]
+	voltas = dados[10]
+	ultima_perdida = dados[11]
+	ultima_consertada = dados[12]
+	achadas = dados[13]
+	guardadas = dados[14]
+	pecas_rua = dados[15]
+	_espera = dados[16]
+	_rodas_na_volta = dados[17]
+	abandonou = dados[18]

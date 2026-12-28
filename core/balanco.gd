@@ -57,3 +57,18 @@ extends Resource
 @export var recuperacao_equilibrio: float = 0.8
 ## Abaixo deste equilíbrio o carrinho treme e chia, mesmo sem perder mais.
 @export var aviso_equilibrio: float = 0.6
+## No carrinho dividido: folga máxima de quem joga o peso certo, ou perda de quem erra.
+@export var peso_manual_max: float = 2.0
+
+@export_group("Com amigos")
+## Tamanho do carrinho para a batida entre carrinhos.
+@export var comprimento_carrinho_m: float = 1.4
+@export var largura_carrinho_m: float = 0.9
+## Velocidade lateral com que dois carrinhos se afastam depois de bater.
+@export var empurrao_batida_ms: float = 1.5
+## Quem chega espera os outros por este tempo, no máximo (GDD, cada um no seu).
+@export var espera_chegada_s: float = 60.0
+## Chegadas com diferença menor que esta são empate (GDD, casos de borda).
+@export var empate_s: float = 0.05
+## No carrinho dividido, quem pega alcança peças até esta distância do carrinho.
+@export var raio_pegar_ao_lado_m: float = 3.0

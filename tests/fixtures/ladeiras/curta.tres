@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Ladeira" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://core/ladeira.gd" id="1_ladeira"]
+[ext_resource type="Script" path="res://core/trecho.gd" id="2_trecho"]
+
+[sub_resource type="Resource" id="Trecho_1"]
+script = ExtResource("2_trecho")
+comprimento_m = 120.0
+inclinacao_pct = 9.0
+curva_graus = 20.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_2"]
+script = ExtResource("2_trecho")
+comprimento_m = 100.0
+inclinacao_pct = 7.0
+curva_graus = -35.0
+largura_m = 8.0
+
+[sub_resource type="Resource" id="Trecho_3"]
+script = ExtResource("2_trecho")
+comprimento_m = 130.0
+inclinacao_pct = 8.0
+curva_graus = 15.0
+largura_m = 8.0
+
+[resource]
+script = ExtResource("1_ladeira")
+nome = "Curta de teste"
+trechos = Array[ExtResource("2_trecho")]([SubResource("Trecho_1"), SubResource("Trecho_2"), SubResource("Trecho_3")])
+riscos_giz = PackedFloat32Array(120.0, 220.0)
+pecas_rua = PackedVector2Array(60.0, 0.0, 160.0, 1.5, 260.0, -1.5, 320.0, 0.0)

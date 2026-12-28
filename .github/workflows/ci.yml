@@ -47,6 +47,12 @@ jobs:
         if: hashFiles('project.godot') != ''
         run: tests/run.sh
 
+      - name: Rede entre instâncias
+        if: hashFiles('tests/e2e/two_players.sh') != ''
+        run: |
+          python3 tests/e2e/udp_proxy.py --selftest
+          tests/e2e/two_players.sh
+
   export:
     name: Exportação
     runs-on: ubuntu-latest
