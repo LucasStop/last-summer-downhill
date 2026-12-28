@@ -22,6 +22,17 @@ O carrinho é rápido, perde peças e pode ser dirigido por uma pessoa ou por qu
 ## Como confirmar
 Protótipo cinza a 100 ms, em cinco descidas seguidas de cada modo. Aprovado quando a correção não passa de 0,5 m fora de batida e tombo, e a ordem de chegada é a mesma nos dois computadores. Se o carrinho dividido falhar, a função de virar fica com quem hospeda até a próxima ideia, com aprovação do Lucas.
 
+### Resultado (2026-12-28)
+Rodado com `tests/e2e/two_players.sh cinco` na rua de casa, dois Godot na mesma máquina, 50 ms de atraso em cada sentido (100 ms ida e volta) e pilotos com ruído. Aprovado.
+
+| Modo | Descidas | Tempo | Batidas | Maior correção | Mesma ordem nos dois |
+|---|---|---|---|---|---|
+| Cada um no seu | 5 | 222,7 a 224,6 s | 0 | 0,000 m | sim |
+| Cada um no seu, se batendo | 5 | 224,4 a 225,6 s | 19 a 64 | 0,000 m | sim |
+| Todos no mesmo carrinho | 5 | 222,4 a 223,9 s | 0 | 0,000 m | sim |
+
+A queda do convidado no meio da descida, nos dois modos, deixou quem hospeda seguir até a chegada. Falta o mesmo teste entre o Mac e o Nitro na mesma sala (#9).
+
 ## Consequências
 - **Positivas:** descida inteira testável sem cena; fantasma e rivais usam a mesma conta.
 - **Negativas:** o carrinho não sai da linha para explorar; o tombo precisa de animação boa para parecer solto.
