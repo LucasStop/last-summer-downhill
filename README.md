@@ -19,7 +19,7 @@ Perfil: jogo · Stack: Godot 4.7.2 (GDScript tipado)
 
 ## Requisitos
 - Godot 4.7.2
-- [uv](https://docs.astral.sh/uv/) e [lefthook](https://lefthook.dev) para as checagens
+- [uv](https://docs.astral.sh/uv/), [lefthook](https://lefthook.dev) e [gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 para as checagens. Sem o gitleaks, o hook barra todo commit.
 
 ## Começando
 ```bash
