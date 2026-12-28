@@ -1,20 +1,69 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_carrinho"]
+size = Vector3(0.9, 0.4, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_rua"]
+albedo_color = Color(0.42, 0.42, 0.44, 1)
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_giz"]
+albedo_color = Color(0.95, 0.95, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_peca"]
+albedo_color = Color(0.85, 0.55, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_carrinho"]
+albedo_color = Color(0.2, 0.45, 0.85, 1)
+
+[sub_resource type="Environment" id="Environment_ceu"]
+background_mode = 1
+background_color = Color(0.62, 0.75, 0.86, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.8, 0.8, 1)
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 2, 6)
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ceu")
 
 [node name="Sol" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 5, 0)
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 50, 0)
 
-[node name="Rua" type="CSGBox3D" parent="."]
-size = Vector3(6, 0.2, 40)
+[node name="Rua" type="MeshInstance3D" parent="."]
+material_override = SubResource("Material_rua")
 
-[node name="Titulo" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+[node name="Marcas" type="Node3D" parent="."]
+
+[node name="Giz" type="MeshInstance3D" parent="Marcas"]
+visible = false
+material_override = SubResource("Material_giz")
+
+[node name="Peca" type="MeshInstance3D" parent="Marcas"]
+visible = false
+material_override = SubResource("Material_peca")
+
+[node name="Carrinho" type="Node3D" parent="."]
+
+[node name="Caixa" type="MeshInstance3D" parent="Carrinho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+material_override = SubResource("Material_carrinho")
+mesh = SubResource("BoxMesh_carrinho")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 70.0
+far = 600.0
+
+[node name="Texto" type="CanvasLayer" parent="."]
+
+[node name="Painel" type="Label" parent="Texto"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 600.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 22
 text = "Últimas Férias"
-font_size = 96

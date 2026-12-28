@@ -12,7 +12,7 @@ func test_cena_principal_abre() -> void:
 	var runner: GdUnitSceneRunner = scene_runner(MAIN_SCENE)
 	await runner.simulate_frames(2)
 	assert_object(runner.scene()).is_not_null()
-	assert_object(runner.find_child("Titulo")).is_not_null()
+	assert_object(runner.find_child("Carrinho")).is_not_null()
 
 
 func test_versao_definida() -> void:

@@ -1,6 +1,7 @@
+class_name Piloto
 extends RefCounted
-## Piloto de teste: segue o meio da rua sem frear e sem passar do limite de equilíbrio.
-## Serve para descer ladeiras inteiras sem cena.
+## Piloto do computador: segue o meio da rua sem frear e sem passar do limite de equilíbrio.
+## Serve aos testes, que descem ladeiras inteiras sem cena, e ao modo de demonstração.
 
 const GANHO_DESVIO: float = 1.5
 const GANHO_LATERAL: float = 2.5
