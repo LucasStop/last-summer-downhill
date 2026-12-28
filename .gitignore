@@ -33,3 +33,10 @@ CLAUDE.local.md
 reports/
 export_credentials.cfg
 *.tmp
+
+# EOSG: baixado por download.sh; só o script fica no git
+addons/epic-online-services-godot/*
+!addons/epic-online-services-godot/download.sh
+
+# Credenciais da Epic geradas no build (net/eos.gd)
+net/eos_credentials.gd*
