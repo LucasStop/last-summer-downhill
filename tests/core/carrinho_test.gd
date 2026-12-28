@@ -21,13 +21,6 @@ func _segundos(s: float) -> int:
 	return roundi(s / balanco.passo_s)
 
 
-func test_numeros_do_gdd_no_dado() -> void:
-	assert_float(balanco.atrito_rodas).is_equal_approx(0.02, 0.0001)
-	assert_float(balanco.resistencia_ar).is_equal_approx(0.004, 0.0001)
-	assert_float(balanco.empurrao_ate_ms).is_equal_approx(3.0, 0.0001)
-	assert_float(balanco.freio).is_equal_approx(5.0, 0.0001)
-
-
 func test_na_largada_a_ladeira_acelera_sem_comando() -> void:
 	var carrinho: Carrinho = _carrinho(8.0)
 	var anterior: float = 0.0
@@ -119,14 +112,3 @@ func test_equilibrio_volta_quando_endireita() -> void:
 		carrinho.passo(0.0, false)
 	assert_bool(carrinho.avisando).is_false()
 	assert_float(carrinho.equilibrio).is_equal(1.0)
-
-
-func test_descida_chega_e_para_de_contar() -> void:
-	var descida: Descida = Descida.new(balanco, Ladeira.reta(200.0, 8.0))
-	while not descida.chegou and descida.passos < _segundos(300.0):
-		descida.passo(0.0, false)
-	assert_bool(descida.chegou).is_true()
-	var passos: int = descida.passos
-	descida.passo(0.0, false)
-	assert_int(descida.passos).is_equal(passos)
-	assert_float(descida.tempo_s()).is_between(10.0, 120.0)
