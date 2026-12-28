@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 
 const MAIN_SCENE: String = "res://game/main.tscn"
 const ACOES_DO_CONTROLE: Array[StringName] = [
-	&"virar_esquerda", &"virar_direita", &"frear", &"jogar", &"olhar_tras", &"pausar"
+	&"virar_esquerda", &"virar_direita", &"frear", &"jogar", &"olhar_tras", &"pausar", &"pegar"
 ]
 
 
@@ -47,6 +47,7 @@ func test_teclas_do_gdd() -> void:
 	assert_bool(InputMap.event_is_action(_tecla(KEY_E), &"jogar")).is_true()
 	assert_bool(InputMap.event_is_action(_tecla(KEY_Q), &"olhar_tras")).is_true()
 	assert_bool(InputMap.event_is_action(_tecla(KEY_ESCAPE), &"pausar")).is_true()
+	assert_bool(InputMap.event_is_action(_tecla(KEY_SPACE), &"pegar")).is_true()
 
 
 func test_controle_do_gdd() -> void:
@@ -56,6 +57,7 @@ func test_controle_do_gdd() -> void:
 	assert_bool(InputMap.event_is_action(_botao(JOY_BUTTON_A), &"jogar")).is_true()
 	assert_bool(InputMap.event_is_action(_botao(JOY_BUTTON_Y), &"olhar_tras")).is_true()
 	assert_bool(InputMap.event_is_action(_botao(JOY_BUTTON_START), &"pausar")).is_true()
+	assert_bool(InputMap.event_is_action(_botao(JOY_BUTTON_A), &"pegar")).is_true()
 
 
 func test_toda_acao_tem_teclado_e_controle() -> void:

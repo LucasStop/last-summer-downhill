@@ -58,3 +58,4 @@ nome = "Ouro Preto"
 trechos = Array[ExtResource("2_trecho")]([SubResource("Trecho_1"), SubResource("Trecho_2"), SubResource("Trecho_3"), SubResource("Trecho_4"), SubResource("Trecho_5"), SubResource("Trecho_6"), SubResource("Trecho_7")])
 riscos_giz = PackedFloat32Array(333.0, 667.0, 1000.0, 1333.0, 1667.0)
 pecas_rua = PackedVector2Array(125.0, 0.0, 375.0, 1.5, 625.0, -1.5, 875.0, 0.0, 1125.0, -1.5, 1375.0, 1.5, 1625.0, 0.0, 1875.0, 1.5)
+buracos = PackedFloat32Array(540.0, 1040.0, 1540.0)

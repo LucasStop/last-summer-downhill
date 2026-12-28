@@ -30,3 +30,4 @@ nome = "Curta de teste"
 trechos = Array[ExtResource("2_trecho")]([SubResource("Trecho_1"), SubResource("Trecho_2"), SubResource("Trecho_3")])
 riscos_giz = PackedFloat32Array(120.0, 220.0)
 pecas_rua = PackedVector2Array(60.0, 0.0, 160.0, 1.5, 260.0, -1.5, 320.0, 0.0)
+buracos = PackedFloat32Array(90.0, 250.0)

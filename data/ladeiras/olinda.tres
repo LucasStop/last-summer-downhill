@@ -58,3 +58,4 @@ nome = "Olinda"
 trechos = Array[ExtResource("2_trecho")]([SubResource("Trecho_1"), SubResource("Trecho_2"), SubResource("Trecho_3"), SubResource("Trecho_4"), SubResource("Trecho_5"), SubResource("Trecho_6"), SubResource("Trecho_7")])
 riscos_giz = PackedFloat32Array(283.0, 567.0, 850.0, 1133.0, 1417.0)
 pecas_rua = PackedVector2Array(106.0, 0.0, 319.0, 1.5, 531.0, -1.5, 744.0, 0.0, 956.0, -1.5, 1169.0, 1.5, 1381.0, 0.0, 1594.0, 1.5)
+buracos = PackedFloat32Array(459.0, 884.0, 1309.0)

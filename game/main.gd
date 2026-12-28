@@ -23,6 +23,12 @@ const NOMES_PECAS: Dictionary[int, String] = {
 	Pecas.Peca.RODA_3: "roda",
 	Pecas.Peca.RODA_4: "roda",
 }
+const NOMES_FUNCOES: Dictionary[int, String] = {
+	Funcoes.Funcao.VIRAR: "virar (A e D)",
+	Funcoes.Funcao.PESO: "jogar o peso (A e D)",
+	Funcoes.Funcao.FREAR: "frear (S)",
+	Funcoes.Funcao.PEGAR: "segurar e pegar (Espaço)",
+}
 
 ## O computador pilota: para teste e demonstração.
 @export var piloto: bool = false
@@ -366,6 +372,8 @@ func texto_painel() -> String:
 	linhas.append("peças achadas: %d" % descida.achadas)
 	if carrinho.avisando:
 		linhas.append("CUIDADO: vai tombar!")
+	if partida != null and partida.equipe != null:
+		linhas.append_array(_linhas_da_equipe())
 	match descida.estado:
 		Descida.Estado.LEVANTANDO:
 			linhas.append("Tombou! Levantando...")
@@ -379,6 +387,22 @@ func texto_painel() -> String:
 			)
 		)
 	return "\n".join(linhas)
+
+
+## No protótipo, a função de cada um aparece em texto simples (US-06).
+func _linhas_da_equipe() -> PackedStringArray:
+	var equipe: Equipe = partida.equipe
+	var minhas: PackedStringArray = []
+	for funcao: int in equipe.funcoes_de(multiplayer.get_unique_id()):
+		minhas.append(NOMES_FUNCOES[funcao])
+	var linhas: PackedStringArray = [
+		"sua função: %s" % (" e ".join(minhas) if minhas else "assistir")
+	]
+	if equipe.avisando(descida):
+		linhas.append("Troca de função no risco de giz!")
+	if descida.estado == Descida.Estado.LEVANTANDO:
+		linhas.append("Funções trocadas no tombo.")
+	return linhas
 
 
 func _tempo(segundos: float) -> String:

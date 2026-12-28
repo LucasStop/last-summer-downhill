@@ -25,8 +25,13 @@ var achadas: int = 0
 var guardadas: int = 0
 ## Peças ainda na rua, por distância.
 var pecas_rua: PackedVector2Array = PackedVector2Array()
-## No carrinho dividido, alguém está pegando peças ao lado.
+## No carrinho dividido, alguém está segurando as peças e pegando as que aparecem
+## ao lado.
 var pegando: bool = false
+## No carrinho dividido, buraco sem ninguém segurando solta uma peça.
+var buracos_soltam: bool = false
+## Peça que soltou no último buraco, ou Pecas.NENHUMA.
+var ultima_solta: int = Pecas.NENHUMA
 ## Quem caiu da conexão: o carrinho encosta e some (GDD, casos de borda).
 var abandonou: bool = false
 
@@ -52,7 +57,9 @@ func passo(virar: float, frear: bool) -> void:
 	var antes: float = carrinho.distancia
 	carrinho.passo(virar, frear)
 	_pegar_pecas(antes)
-	if carrinho.tombou:
+	if _buraco_solta(antes):
+		_soltar_peca()
+	elif carrinho.tombou:
 		_tombar()
 	elif _fora_da_pista():
 		_sair_da_pista()
@@ -136,6 +143,25 @@ func _esperar() -> void:
 	estado = Estado.DESCENDO
 
 
+func _buraco_solta(antes: float) -> bool:
+	if not buracos_soltam or pegando:
+		return false
+	for buraco: float in ladeira.buracos:
+		if buraco > antes and buraco <= carrinho.distancia:
+			return true
+	return false
+
+
+## Sem ninguém segurando, o buraco solta a peça mais frouxa: a próxima da ordem.
+## Sem rodas, o carrinho volta como no tombo.
+func _soltar_peca() -> void:
+	ultima_solta = carrinho.pecas.perder_proxima()
+	if carrinho.pecas.sem_rodas():
+		_parar()
+		_rodas_na_volta = true
+		_mudar(Estado.VOLTANDO, balanco.volta_s)
+
+
 func _raio_pegar() -> float:
 	return balanco.raio_pegar_ao_lado_m if pegando else balanco.raio_pegar_m
 
@@ -163,11 +189,12 @@ func salvar() -> Array:
 		_espera,
 		_rodas_na_volta,
 		abandonou,
+		ultima_solta,
 	]
 
 
 func carregar(dados: Array) -> void:
-	if dados.size() != 19:
+	if dados.size() != 20:
 		return
 	var c: Carrinho = carrinho
 	c.distancia = dados[0]
@@ -191,3 +218,4 @@ func carregar(dados: Array) -> void:
 	_espera = dados[16]
 	_rodas_na_volta = dados[17]
 	abandonou = dados[18]
+	ultima_solta = dados[19]

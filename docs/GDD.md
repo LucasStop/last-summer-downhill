@@ -129,7 +129,10 @@ Todos são proposta e moram em um arquivo de dados: `data/balanco.tres`.
 | Sem assento: limite de equilíbrio (proposta do protótipo) | 70% do normal |
 | Puxão por roda que falta (proposta do protótipo) | 0,06 × velocidade, por roda |
 | Levantar depois do tombo (proposta do protótipo) | 1,5 s, parado |
-| Distância lateral para pegar a peça na rua (proposta do protótipo) | 1,2 m |
+| Distância lateral para pegar a peça na rua (proposta do protótipo) | 1,2 m; no carrinho dividido, quem pega alcança 3 m |
+| Inclinação no carrinho dividido (proposta do protótipo) | sem peso automático; o peso certo dá até 2 m/s² de folga, o errado tira o mesmo |
+| Buracos por ladeira (proposta do protótipo) | 3; no carrinho dividido, sem ninguém segurando, solta a próxima peça da ordem |
+| Troca de funções (proposta do protótipo) | todas passam para a pessoa seguinte, no tombo e em cada risco de giz |
 
 ### Ladeiras
 Tempo calculado com esses números, em linha reta e com 10% a mais por curvas e freadas.

@@ -34,3 +34,4 @@ empurrao_batida_ms = 1.5
 espera_chegada_s = 60.0
 empate_s = 0.05
 raio_pegar_ao_lado_m = 3.0
+aviso_troca_s = 3.0

@@ -70,5 +70,7 @@ extends Resource
 @export var espera_chegada_s: float = 60.0
 ## Chegadas com diferença menor que esta são empate (GDD, casos de borda).
 @export var empate_s: float = 0.05
+## Aviso antes da troca de funções no risco de giz.
+@export var aviso_troca_s: float = 3.0
 ## No carrinho dividido, quem pega alcança peças até esta distância do carrinho.
 @export var raio_pegar_ao_lado_m: float = 3.0

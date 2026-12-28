@@ -58,3 +58,4 @@ nome = "Rua de casa"
 trechos = Array[ExtResource("2_trecho")]([SubResource("Trecho_1"), SubResource("Trecho_2"), SubResource("Trecho_3"), SubResource("Trecho_4"), SubResource("Trecho_5"), SubResource("Trecho_6"), SubResource("Trecho_7")])
 riscos_giz = PackedFloat32Array(200.0, 400.0, 600.0, 800.0, 1000.0)
 pecas_rua = PackedVector2Array(75.0, 0.0, 225.0, 1.5, 375.0, -1.5, 525.0, 0.0, 675.0, -1.5, 825.0, 1.5, 975.0, 0.0, 1125.0, 1.5)
+buracos = PackedFloat32Array(324.0, 624.0, 924.0)
