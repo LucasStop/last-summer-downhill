@@ -24,7 +24,7 @@ Perfil: jogo · Stack: Godot 4.7.2 (GDScript tipado) (ver `.projeto.yml`)
 - Regra do jogo não depende de cena nem de rede; efeito visual nunca altera o estado do jogo.
 
 ## Comandos
-- Instalar: `uv tool install --python 3.11 gdtoolkit==4.8.0 && lefthook install`
+- Instalar: `uv tool install --python 3.11 gdtoolkit==4.8.0 && lefthook install` (o hook também precisa do `gitleaks` 8.30.1 no PATH)
 - Dev: `godot --path .`
 - Build: `tests/export.sh macOS` (ou `Windows`, `Linux`), a criar na issue `esqueleto`
 - Testes: `godot --headless --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://tests` · E2E: `tests/e2e/two_players.sh`, a criar na issue `rede-local`
