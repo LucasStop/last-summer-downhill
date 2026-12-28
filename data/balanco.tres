@@ -31,5 +31,6 @@ peso_manual_max = 2.0
 comprimento_carrinho_m = 1.4
 largura_carrinho_m = 0.9
 empurrao_batida_ms = 1.5
+espera_chegada_s = 60.0
 empate_s = 0.05
 raio_pegar_ao_lado_m = 3.0

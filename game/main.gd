@@ -3,6 +3,10 @@ extends Node3D
 ## chegada sem internet. Nada de net/ é carregado aqui.
 ## Linha de comando, depois de `--`: `--ladeira=olinda`, `--dificuldade=facil`, `--piloto`,
 ## `--captura=arquivo.png` e `--captura-apos=segundos` (salva a tela e fecha).
+## Com amigos, sem tela de sala ainda (issue rede-local): `--host --jogadores=2`, ou
+## `--entrar=127.0.0.1`; `--porta=N`, `--junto` (todos no mesmo carrinho),
+## `--ruido=N` (o piloto freia em pulsos), `--colado` (os pilotos se batem),
+## `--registro=arquivo.csv` e `--sair-ao-chegar`.
 
 const TITULO: String = "Últimas Férias"
 const BALANCO: String = "res://data/balanco.tres"
@@ -27,6 +31,20 @@ const NOMES_PECAS: Dictionary[int, String] = {
 
 var descida: Descida
 var pista: Pista
+var session: Session
+var partida: Partida
+## Com amigos, sem menu: o host espera esta quantidade de gente e começa.
+var jogadores_esperados: int = 2
+var junto: bool = false
+var sair_ao_chegar: bool = false
+## Os pilotos andam no meio da rua, para os carrinhos se baterem (teste de rede).
+var colado: bool = false
+var ruido: int = 0
+var registro: String = ""
+var _rede: String = ""
+var _endereco: String = "127.0.0.1"
+var _porta: int = Session.PORT
+var _outros: Array[Node3D] = []
 
 var _pecas_rua: Dictionary[float, Node3D] = {}
 var _captura: String = ""
@@ -46,14 +64,17 @@ func _ready() -> void:
 	Controls.register()
 	_ler_argumentos(OS.get_cmdline_user_args())
 	print("%s %s" % [TITULO, ProjectSettings.get_setting("application/config/version")])
-	comecar(ladeira_nome, dificuldade_nome)
+	if _rede != "":
+		_abrir_sala()
+	else:
+		comecar(ladeira_nome, dificuldade_nome)
 	if _captura != "":
 		_capturar.call_deferred()
 
 
 func comecar(nome_ladeira: String, nome_dificuldade: String) -> void:
 	var balanco: Balanco = load(BALANCO) as Balanco
-	var ladeira: Ladeira = load("res://data/ladeiras/%s.tres" % nome_ladeira) as Ladeira
+	var ladeira: Ladeira = carregar_ladeira(nome_ladeira)
 	var dificuldade: Dificuldade = load("res://data/dificuldades/%s.tres" % nome_dificuldade)
 	descida = Descida.new(balanco, ladeira, dificuldade)
 	pista = Pista.new(ladeira)
@@ -68,7 +89,7 @@ func avancar(virar: float, frear: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if descida.chegou or get_tree().paused:
+	if _rede != "" or descida == null or descida.chegou or get_tree().paused:
 		return
 	if piloto:
 		avancar(Piloto.virar(descida.carrinho), false)
@@ -77,12 +98,21 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	_desenhar()
+	if descida != null:
+		_desenhar()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pausar"):
+	# Online, a pausa não para a descida dos outros (GDD, casos de borda).
+	if _rede == "" and event.is_action_pressed(&"pausar"):
 		get_tree().paused = not get_tree().paused
+
+
+## Nome de uma ladeira de data/ladeiras, ou um caminho res:// (os testes usam um curto).
+static func carregar_ladeira(nome: String) -> Ladeira:
+	if nome.begins_with("res://"):
+		return load(nome) as Ladeira
+	return load("res://data/ladeiras/%s.tres" % nome) as Ladeira
 
 
 func _ler_argumentos(args: PackedStringArray) -> void:
@@ -97,6 +127,25 @@ func _ler_argumentos(args: PackedStringArray) -> void:
 			_captura = arg.trim_prefix("--captura=")
 		elif arg.begins_with("--captura-apos="):
 			_captura_apos_s = arg.trim_prefix("--captura-apos=").to_float()
+		elif arg == "--host":
+			_rede = "host"
+		elif arg.begins_with("--entrar="):
+			_rede = "entrar"
+			_endereco = arg.trim_prefix("--entrar=")
+		elif arg.begins_with("--porta="):
+			_porta = arg.trim_prefix("--porta=").to_int()
+		elif arg.begins_with("--jogadores="):
+			jogadores_esperados = clampi(arg.trim_prefix("--jogadores=").to_int(), 2, 4)
+		elif arg == "--junto":
+			junto = true
+		elif arg.begins_with("--ruido="):
+			ruido = arg.trim_prefix("--ruido=").to_int()
+		elif arg.begins_with("--registro="):
+			registro = arg.trim_prefix("--registro=")
+		elif arg == "--sair-ao-chegar":
+			sair_ao_chegar = true
+		elif arg == "--colado":
+			colado = true
 
 
 func _capturar() -> void:
@@ -104,6 +153,148 @@ func _capturar() -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(_captura)
 	get_tree().quit()
+
+
+func _abrir_sala() -> void:
+	session = Session.new()
+	add_child(session)
+	session.ended.connect(_on_sala_fechou)
+	session.peer_left.connect(_on_alguem_saiu)
+	var erro: Error
+	if _rede == "host":
+		session.capacity = jogadores_esperados
+		erro = session.host(_porta)
+		NetworkTime.after_client_sync.connect(_on_convidado_pronto)
+	else:
+		erro = session.join(_endereco, _porta)
+	print("SALA %s %s porta %d" % [_rede, error_string(erro), _porta])
+	if erro != OK:
+		get_tree().quit(1)
+
+
+## Só no host: com todos dentro e de relógio acertado, a descida começa.
+func _on_convidado_pronto(_id: int) -> void:
+	if partida != null:
+		return
+	var prontos: Array[int] = [1]
+	for id: int in multiplayer.get_peers():
+		if NetworkTime.is_client_synced(id):
+			prontos.append(id)
+	if prontos.size() < jogadores_esperados:
+		return
+	session.locked = true
+	prontos.sort()
+	# Dois segundos de folga para o aviso chegar antes da largada.
+	var largada: int = NetworkTime.tick + 2 * NetworkTime.tickrate
+	_montar.rpc(prontos, junto, ladeira_nome, dificuldade_nome, largada)
+
+
+@rpc("authority", "call_local", "reliable")
+func _montar(
+	lista: Array, p_junto: bool, nome: String, nome_dificuldade: String, largada: int
+) -> void:
+	var ids: Array[int] = []
+	for id: Variant in lista:
+		ids.append(int(id))
+	var balanco: Balanco = load(BALANCO) as Balanco
+	var ladeira: Ladeira = carregar_ladeira(nome)
+	var dificuldade: Dificuldade = load("res://data/dificuldades/%s.tres" % nome_dificuldade)
+	partida = Partida.new(balanco, ladeira, dificuldade, ids, p_junto, largada)
+	add_child(partida)
+	var eu: int = multiplayer.get_unique_id()
+	var meu: Comando = partida.comandos[eu]
+	meu.piloto = piloto
+	meu.semente = ruido * eu
+	if colado:
+		meu.faixa = 0.0
+	descida = partida.descidas[partida.descida_de(eu)]
+	pista = Pista.new(ladeira)
+	_rua.mesh = pista.malha()
+	_montar_rua()
+	for i: int in partida.descidas.size():
+		if partida.descidas[i] != descida:
+			var outro: Node3D = _carrinho.duplicate()
+			add_child(outro)
+			_outros.append(outro)
+	partida.registrar = registro != ""
+	partida.todos_chegaram.connect(_on_todos_chegaram)
+	print("LARGADA tick %d jogadores %s %s" % [largada, ids, "junto" if p_junto else "cada um"])
+
+
+## Uma linha por passo e carrinho: a previsão e o resultado final.
+func _gravar_registro() -> void:
+	var arquivo: FileAccess = FileAccess.open(registro, FileAccess.WRITE)
+	if arquivo == null:
+		return
+	arquivo.store_line(
+		(
+			"tick,carrinho,previsto_distancia,previsto_desvio,final_distancia,final_desvio,"
+			+ "estado,tombos,batidas"
+		)
+	)
+	var ticks: Array = partida.ultimo.keys()
+	ticks.sort()
+	for tick: int in ticks:
+		var final: Array = partida.ultimo[tick]
+		var previsto: Array = partida.primeiro.get(tick, final)
+		for i: int in final.size():
+			(
+				arquivo
+				. store_line(
+					(
+						"%d,%d,%.4f,%.4f,%.4f,%.4f,%d,%d,%d"
+						% [
+							tick,
+							i,
+							previsto[i][0],
+							previsto[i][1],
+							final[i][0],
+							final[i][1],
+							final[i][2],
+							final[i][3],
+							final[i][4],
+						]
+					)
+				)
+			)
+	arquivo.close()
+
+
+func _on_todos_chegaram(_ordem: Array[Array]) -> void:
+	# Espera a última correção de quem hospeda antes de dar a ordem final.
+	await get_tree().create_timer(1.5).timeout
+	var ordem: Array[Array] = partida.ordem()
+	var nomes: Array = []
+	for lugar: Array in ordem:
+		var ids: Array = []
+		for i: int in lugar:
+			ids.append(partida.jogadores[i] if not partida.dividido else "junto")
+		nomes.append(ids)
+	print("CHEGADA ordem %s tempos %s batidas %d" % [nomes, _tempos(), partida.total_de_batidas()])
+	if registro != "":
+		_gravar_registro()
+	if sair_ao_chegar:
+		await get_tree().create_timer(1.0).timeout
+		get_tree().quit()
+
+
+func _tempos() -> Array:
+	var tempos: Array = []
+	for d: Descida in partida.descidas:
+		tempos.append(snappedf(d.tempo_s(), 0.01))
+	return tempos
+
+
+func _on_alguem_saiu(id: int) -> void:
+	print("SAIU %d" % id)
+	if partida != null:
+		partida.saiu(id)
+
+
+func _on_sala_fechou(motivo: Session.Reason) -> void:
+	print("SALA FECHOU %s" % Session.Reason.find_key(motivo))
+	if sair_ao_chegar or partida == null:
+		get_tree().quit()
 
 
 func _montar_rua() -> void:
@@ -133,6 +324,14 @@ func _montar_rua() -> void:
 func _desenhar() -> void:
 	var carrinho: Carrinho = descida.carrinho
 	_carrinho.transform = pista.transformar(carrinho.distancia, carrinho.desvio)
+	if partida != null:
+		var k: int = 0
+		for outra: Descida in partida.descidas:
+			if outra != descida:
+				_outros[k].transform = pista.transformar(
+					outra.carrinho.distancia, outra.carrinho.desvio
+				)
+				k += 1
 	var atras: Transform3D = pista.transformar(carrinho.distancia, 0.0)
 	var recuo: Vector3 = atras.basis.z * CAMERA_ATRAS_M + Vector3.UP * CAMERA_ALTURA_M
 	_camera.global_position = atras.origin + recuo

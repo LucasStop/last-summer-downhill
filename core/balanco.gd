@@ -66,6 +66,8 @@ extends Resource
 @export var largura_carrinho_m: float = 0.9
 ## Velocidade lateral com que dois carrinhos se afastam depois de bater.
 @export var empurrao_batida_ms: float = 1.5
+## Quem chega espera os outros por este tempo, no máximo (GDD, cada um no seu).
+@export var espera_chegada_s: float = 60.0
 ## Chegadas com diferença menor que esta são empate (GDD, casos de borda).
 @export var empate_s: float = 0.05
 ## No carrinho dividido, quem pega alcança peças até esta distância do carrinho.

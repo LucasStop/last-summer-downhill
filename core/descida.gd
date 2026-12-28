@@ -27,6 +27,8 @@ var guardadas: int = 0
 var pecas_rua: PackedVector2Array = PackedVector2Array()
 ## No carrinho dividido, alguém está pegando peças ao lado.
 var pegando: bool = false
+## Quem caiu da conexão: o carrinho encosta e some (GDD, casos de borda).
+var abandonou: bool = false
 
 var _espera: int = 0
 var _rodas_na_volta: bool = false
@@ -41,7 +43,7 @@ func _init(p_balanco: Balanco, p_ladeira: Ladeira, p_dificuldade: Dificuldade = 
 
 
 func passo(virar: float, frear: bool) -> void:
-	if chegou:
+	if chegou or abandonou:
 		return
 	passos += 1
 	if estado != Estado.DESCENDO:
@@ -160,11 +162,12 @@ func salvar() -> Array:
 		pecas_rua,
 		_espera,
 		_rodas_na_volta,
+		abandonou,
 	]
 
 
 func carregar(dados: Array) -> void:
-	if dados.size() != 18:
+	if dados.size() != 19:
 		return
 	var c: Carrinho = carrinho
 	c.distancia = dados[0]
@@ -187,3 +190,4 @@ func carregar(dados: Array) -> void:
 	pecas_rua = dados[15]
 	_espera = dados[16]
 	_rodas_na_volta = dados[17]
+	abandonou = dados[18]

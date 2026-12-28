@@ -28,7 +28,7 @@ Não existem: servidor próprio, API, banco de dados, contas e tarefas agendadas
 ### O que vem do Templo Torto
 Copiado, sem biblioteca comum: `game/controls.gd`, `game/save/`, `net/session.gd`, `net/eos.gd`, `ui/ui_kit.gd`, tela de opções, `tests/run.sh` e `tests/export.sh`. Conferir na cópia o que era só do templo.
 
-No projeto vazio (issue `esqueleto`) entraram `tests/run.sh`, `tests/export.sh`, a base do `project.godot` e do `export_presets.cfg`. Na US-05 entrou `game/controls.gd`, sem mouse e com o gatilho para frear. O resto chega com a história que usa: sessão e EOS em `rede-local` e US-07, save na US-14, ui_kit e opções na US-15.
+No projeto vazio (issue `esqueleto`) entraram `tests/run.sh`, `tests/export.sh`, a base do `project.godot` e do `export_presets.cfg`. Na US-05 entrou `game/controls.gd`, sem mouse e com o gatilho para frear. Na `rede-local` entraram `net/session.gd` (sem mudança, só a porta) e o `udp_proxy.py` dos testes. O resto chega com a história que usa: EOS na US-07, save na US-14, ui_kit e opções na US-15.
 
 ## 3. Diagrama
 
@@ -67,6 +67,11 @@ A mesma descida roda com um anfitrião local e nenhum convidado. Nada de `net/eo
 | Rivais do computador | Quem hospeda, com `core/` | Estado |
 | Ordem de chegada e tempo | Quem hospeda, em passos da simulação | Mensagem confiável |
 | Poeira, faísca, som | Cada computador | Nada |
+
+### Como a rede foi montada (issue `rede-local`)
+- `game/partida.gd` é um nó só com todos os carrinhos da descida. O netfox guarda e volta no tempo o estado de todos juntos (`Descida.salvar`), e quem hospeda decide as batidas dentro do mesmo passo, com `core/corrida.gd`.
+- Cada pessoa tem um `game/comando.gd`, que é dela. Com a previsão ligada, cada computador simula todos os carrinhos com o último comando que recebeu de cada um, e quem hospeda corrige.
+- No protótipo não há tela de sala: `--host --jogadores=2` e `--entrar=endereço`, com `--junto` para todos no mesmo carrinho.
 
 ### Online, todos no mesmo carrinho (US-06)
 Cada pessoa envia só o comando da própria função. Quem hospeda junta tudo e calcula o carrinho. Os outros preveem o carrinho com o próprio comando na hora e o último comando recebido dos colegas. A troca de função é decidida por quem hospeda e vale a partir de um passo combinado, para não haver dois no volante. Motivos no [ADR 0002](adr/0002-carrinho-e-rede.md).

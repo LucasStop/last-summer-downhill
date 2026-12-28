@@ -16,7 +16,7 @@ static func bater_entre(descidas: Array[Descida], balanco: Balanco) -> int:
 
 
 static func _bater(a: Descida, b: Descida, balanco: Balanco) -> bool:
-	if a.chegou or b.chegou:
+	if a.chegou or b.chegou or a.abandonou or b.abandonou:
 		return false
 	if a.estado != Descida.Estado.DESCENDO or b.estado != Descida.Estado.DESCENDO:
 		return false
@@ -38,6 +38,23 @@ static func _bater(a: Descida, b: Descida, balanco: Balanco) -> bool:
 	a.bater(relativa)
 	b.bater(relativa)
 	return true
+
+
+## Acabou quando todos os que ficaram chegaram, ou quando o primeiro já esperou
+## o bastante. `passos` é quanto a corrida já durou.
+static func acabou(descidas: Array[Descida], passos: int, balanco: Balanco) -> bool:
+	var primeira: int = -1
+	var faltam: bool = false
+	for descida: Descida in descidas:
+		if descida.abandonou:
+			continue
+		if descida.chegou:
+			primeira = descida.passos if primeira < 0 else mini(primeira, descida.passos)
+		else:
+			faltam = true
+	if not faltam:
+		return true
+	return primeira >= 0 and (passos - primeira) * balanco.passo_s >= balanco.espera_chegada_s
 
 
 ## Índices das descidas na ordem de chegada; quem não chegou fica de fora.

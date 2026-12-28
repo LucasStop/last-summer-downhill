@@ -62,3 +62,35 @@ func test_ordem_de_chegada_com_empate() -> void:
 	c.chegou = true
 	c.passos = 7202
 	assert_array(Corrida.ordem_de_chegada([a, b, c, d], balanco)).is_equal([[1], [0, 2]])
+
+
+func test_acaba_quando_todos_chegam() -> void:
+	var a: Descida = _descida(0.0, 0.0, 0.0)
+	var b: Descida = _descida(0.0, 0.0, 0.0)
+	a.chegou = true
+	a.passos = 3000
+	assert_bool(Corrida.acabou([a, b], 3100, balanco)).is_false()
+	b.chegou = true
+	b.passos = 3100
+	assert_bool(Corrida.acabou([a, b], 3100, balanco)).is_true()
+
+
+func test_quem_chegou_espera_no_maximo_um_minuto() -> void:
+	var a: Descida = _descida(0.0, 0.0, 0.0)
+	var b: Descida = _descida(0.0, 0.0, 0.0)
+	a.chegou = true
+	a.passos = 3000
+	var um_minuto: int = roundi(balanco.espera_chegada_s / balanco.passo_s)
+	assert_bool(Corrida.acabou([a, b], 3000 + um_minuto - 1, balanco)).is_false()
+	assert_bool(Corrida.acabou([a, b], 3000 + um_minuto, balanco)).is_true()
+
+
+func test_quem_saiu_nao_segura_a_corrida_nem_bate() -> void:
+	var a: Descida = _descida(100.0, 0.0, 15.0)
+	var b: Descida = _descida(100.5, 0.0, 6.0)
+	b.abandonou = true
+	assert_int(Corrida.bater_entre([a, b], balanco)).is_equal(0)
+	a.chegou = true
+	assert_bool(Corrida.acabou([a, b], 10, balanco)).is_true()
+	b.passo(0.0, false)
+	assert_float(b.carrinho.distancia).is_equal(100.5)
