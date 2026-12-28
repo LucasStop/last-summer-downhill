@@ -5,6 +5,9 @@ extends RefCounted
 
 var balanco: Balanco
 var ladeira: Ladeira
+var pecas: Pecas = Pecas.new()
+## Lado para onde a roda que falta puxa: 1 direita, -1 esquerda.
+var lado_puxao: float = 1.0
 
 ## Metros percorridos desde a largada.
 var distancia: float = 0.0
@@ -37,20 +40,30 @@ func passo(virar: float, frear: bool) -> void:
 
 
 func atrito() -> float:
-	return balanco.atrito_rodas
+	return balanco.atrito_rodas + balanco.atrito_por_roda * pecas.rodas_faltando()
 
 
 func forca_freio() -> float:
+	if pecas.falta(Pecas.Peca.FREIO):
+		return balanco.freio_pe
 	return balanco.freio
 
 
 func limite_equilibrio() -> float:
-	return balanco.limite_equilibrio + balanco.peso_automatico
+	var limite: float = balanco.limite_equilibrio
+	if pecas.falta(Pecas.Peca.ASSENTO):
+		limite *= balanco.fator_limite_sem_assento
+	return limite + balanco.peso_automatico
 
 
-## Aceleração lateral constante que puxa o carrinho para um lado.
+## Aceleração lateral da roda que falta, que puxa o carrinho para um lado.
 func puxao() -> float:
-	return 0.0
+	return lado_puxao * balanco.puxao_por_roda * pecas.rodas_faltando() * velocidade
+
+
+## Só efeito: com duas rodas ou menos, o eixo arrasta no chão.
+func faiscando() -> bool:
+	return pecas.rodas_faltando() >= 2 and velocidade > 0.0
 
 
 func _avancar(inclinacao: float, frear: bool, dt: float) -> void:

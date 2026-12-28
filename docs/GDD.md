@@ -126,6 +126,9 @@ Todos são proposta e moram em um arquivo de dados: `data/balanco.tres`.
 | Equilíbrio perdido acima do limite (proposta do protótipo) | 0,5 por segundo para cada m/s² a mais |
 | Equilíbrio recuperado (proposta do protótipo) | 0,8 por segundo |
 | Aviso de tombo (proposta do protótipo) | treme e chia ao perder equilíbrio ou abaixo de 60% |
+| Sem assento: limite de equilíbrio (proposta do protótipo) | 70% do normal |
+| Puxão por roda que falta (proposta do protótipo) | 0,06 × velocidade, por roda |
+| Levantar depois do tombo (proposta do protótipo) | 1,5 s, parado |
 
 ### Ladeiras
 Tempo calculado com esses números, em linha reta e com 10% a mais por curvas e freadas.

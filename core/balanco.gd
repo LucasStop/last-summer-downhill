@@ -19,6 +19,24 @@ extends Resource
 ## Desaceleração do freio.
 @export var freio: float = 5.0
 
+@export_group("Peças que faltam")
+## Atrito a mais por roda perdida.
+@export var atrito_por_roda: float = 0.01
+## Sem freio, a criança freia com o pé.
+@export var freio_pe: float = 2.5
+## Sem assento, o limite de equilíbrio cai para esta fração.
+@export var fator_limite_sem_assento: float = 0.7
+## Puxão lateral por roda perdida, em 1/s: aceleração = valor × rodas × velocidade.
+@export var puxao_por_roda: float = 0.06
+
+@export_group("Tombo e volta")
+## Tempo para levantar depois do tombo, parado e sem controle.
+@export var levantar_s: float = 1.5
+## Tempo até voltar ao último risco de giz.
+@export var volta_s: float = 4.0
+## Rodas com que o carrinho volta quando perdeu todas.
+@export var rodas_na_volta: int = 2
+
 @export_group("Curva e equilíbrio")
 ## Força de curva pedida por unidade de volante e de velocidade (1/s).
 @export var taxa_virar: float = 0.6
